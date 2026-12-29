@@ -32,8 +32,8 @@ class GildedRoseTest {
                 )
             ),
             Arguments.of(Named.of(
-                    "Aged Brie with quality 1, after sell-in, raises to 2",
-                    new TestCase(new Item("Aged Brie", 1, 1), 0, 2)
+                    "Aged Brie with quality 1, after sell-in, raises to 3",
+                    new TestCase(new Item("Aged Brie", -1, 1), -2, 3)
                 )
             ),
             Arguments.of(Named.of(
