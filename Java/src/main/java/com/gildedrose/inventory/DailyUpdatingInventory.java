@@ -1,6 +1,7 @@
 package com.gildedrose.inventory;
 
 import com.gildedrose.Item;
+import com.gildedrose.updaters.ItemSellInUpdater;
 import com.gildedrose.updaters.ItemUpdater;
 import com.gildedrose.updaters.ItemUpdaterRegistry;
 import com.gildedrose.updaters.ItemValueUpdater;
@@ -19,8 +20,7 @@ final class DailyUpdatingInventory implements ItemInventory {
             if (updater != null) {
                 updater.update(item);
             } else {
-                if (!item.name.equals("Aged Brie")
-                    && !item.name.equals("Backstage passes to a TAFKAL80ETC concert")) {
+                if (!item.name.equals("Backstage passes to a TAFKAL80ETC concert")) {
                     ItemValueUpdater.reduceItemValue(item);
                 } else {
                     if (item.quality < ItemValueUpdater.MAX_ITEM_QUALITY) {
@@ -38,24 +38,17 @@ final class DailyUpdatingInventory implements ItemInventory {
                     }
                 }
 
-                reduceSellInDate(item);
-
-                if (item.sellIn < 0) {
-                    if (!item.name.equals("Aged Brie")) {
-                        if (!item.name.equals("Backstage passes to a TAFKAL80ETC concert")) {
-                            ItemValueUpdater.reduceItemValue(item);
-                        } else {
-                            item.quality = 0;
-                        }
+                if (item.sellIn <= 0) {
+                    if (!item.name.equals("Backstage passes to a TAFKAL80ETC concert")) {
+                        ItemValueUpdater.reduceItemValue(item);
                     } else {
-                        ItemValueUpdater.incrementItemValue(item);
+                        item.quality = 0;
                     }
                 }
+                ItemSellInUpdater.reduceSellInDate(item);
             }
+
         }
     }
 
-    private void reduceSellInDate(Item item) {
-        item.sellIn -= 1;
-    }
 }
