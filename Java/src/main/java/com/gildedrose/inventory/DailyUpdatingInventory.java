@@ -20,30 +20,9 @@ final class DailyUpdatingInventory implements ItemInventory {
             if (updater != null) {
                 updater.update(item);
             } else {
-                if (!item.name.equals("Backstage passes to a TAFKAL80ETC concert")) {
-                    ItemValueUpdater.reduceItemValue(item);
-                } else {
-                    if (item.quality < ItemValueUpdater.MAX_ITEM_QUALITY) {
-                        item.quality = item.quality + 1;
-
-                        if (item.name.equals("Backstage passes to a TAFKAL80ETC concert")) {
-                            if (item.sellIn < 11) {
-                                ItemValueUpdater.incrementItemValue(item);
-                            }
-
-                            if (item.sellIn < 6) {
-                                ItemValueUpdater.incrementItemValue(item);
-                            }
-                        }
-                    }
-                }
-
+                ItemValueUpdater.reduceItemValue(item);
                 if (item.sellIn <= 0) {
-                    if (!item.name.equals("Backstage passes to a TAFKAL80ETC concert")) {
-                        ItemValueUpdater.reduceItemValue(item);
-                    } else {
-                        item.quality = 0;
-                    }
+                    ItemValueUpdater.reduceItemValue(item);
                 }
                 ItemSellInUpdater.reduceSellInDate(item);
             }
