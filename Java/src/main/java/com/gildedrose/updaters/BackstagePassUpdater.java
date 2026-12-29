@@ -2,7 +2,7 @@ package com.gildedrose.updaters;
 
 import com.gildedrose.Item;
 
-public class BackstagePassUpdater implements ItemUpdater {
+class BackstagePassUpdater implements ItemUpdater {
     @Override
     public void update(Item item) {
         if (item.sellIn <= 0) {
