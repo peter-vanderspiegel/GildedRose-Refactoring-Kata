@@ -1,24 +1,18 @@
 package com.gildedrose.inventory;
 
-import com.gildedrose.Item;
-import com.gildedrose.updaters.ItemUpdater;
-import com.gildedrose.updaters.ItemUpdaterRegistry;
+import com.gildedrose.items.UpdateableItem;
+
+import java.util.Arrays;
 
 final class DailyUpdatingInventory implements ItemInventory {
-    private final Item[] items;
-    private final ItemUpdaterRegistry itemUpdaterRegistry = new ItemUpdaterRegistry();
+    private final UpdateableItem[] items;
 
-    public DailyUpdatingInventory(Item[] items) {
+    public DailyUpdatingInventory(UpdateableItem[] items) {
         this.items = items;
     }
 
     public void update() {
-        for (Item item : items) {
-            ItemUpdater updater = itemUpdaterRegistry.getUpdaterFor(item);
-            if (updater != null) {
-                updater.update(item);
-            }
-        }
+        Arrays.stream(items).forEach(UpdateableItem::update);
     }
 
 }

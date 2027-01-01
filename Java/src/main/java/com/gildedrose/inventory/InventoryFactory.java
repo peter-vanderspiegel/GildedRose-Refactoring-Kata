@@ -1,9 +1,9 @@
 package com.gildedrose.inventory;
 
-import com.gildedrose.Item;
+import com.gildedrose.items.UpdateableItem;
 
 public class InventoryFactory {
-    public static ItemInventory daily(Item[] items) {
+    public static ItemInventory daily(UpdateableItem[] items) {
         return new DailyUpdatingInventory(items);
     }
 }
