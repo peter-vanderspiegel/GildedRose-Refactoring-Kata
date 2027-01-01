@@ -13,15 +13,34 @@ class GildedRoseTest {
 
     @ParameterizedTest
     @MethodSource("provideSourcesForRegularItems")
+    void testRegularItems(TestCase testCase) {
+        runTestCase(testCase);
+    }
+
+    @ParameterizedTest
     @MethodSource("provideSourcesForAgedBrie")
+    void testBrieItems(TestCase testCase) {
+        runTestCase(testCase);
+    }
+
+    @ParameterizedTest
     @MethodSource("provideSourcesForSulfurasItems")
+    void testLegendaryItems(TestCase testCase) {
+        runTestCase(testCase);
+    }
+
+    @ParameterizedTest
     @MethodSource("provideSourcesForBackstagePasses")
-    void qualityPastSellInShouldNotDropBelowZero(TestCase testCase) {
+    void testBackstagePassItems(TestCase testCase) {
+        runTestCase(testCase);
+    }
+
+    private static void runTestCase(TestCase testCase) {
         Item item = testCase.item();
         GildedRose app = new GildedRose(new Item[]{item});
         app.updateQuality();
-        assertThat(item.sellIn).isEqualTo(testCase.expectedSellIn());
-        assertThat(item.quality).isEqualTo(testCase.expectedQuality());
+        assertThat(item).hasFieldOrPropertyWithValue("sellIn", testCase.expectedSellIn());
+        assertThat(item).hasFieldOrPropertyWithValue("quality", testCase.expectedQuality());
     }
 
     private static Stream<Arguments> provideSourcesForAgedBrie() {
