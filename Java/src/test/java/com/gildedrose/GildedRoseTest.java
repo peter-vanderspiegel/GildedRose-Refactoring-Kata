@@ -72,18 +72,18 @@ class GildedRoseTest {
     private static Stream<Arguments> provideSourcesForRegularItems() {
         return Stream.of(
             Arguments.of(Named.of(
-                    "Regular item with quality 1, before sell-in, drops to 0",
-                    new TestCase(new Item("foo", 1, 1), 0, 0)
+                    "Regular item with quality 2, before sell-in, drops to 1",
+                    new TestCase(new Item("foo", 1, 2), 0, 1)
                 )
             ),
             Arguments.of(Named.of(
                     "Regular item with quality 1, after sell-in, drops to 0",
-                    new TestCase(new Item("foo", 1, 1), 0, 0)
+                    new TestCase(new Item("foo", 0, 1), -1, 0)
                 )
             ),
             Arguments.of(Named.of(
-                    "Regular item with quality 2, after sell-in, drops to 0",
-                    new TestCase(new Item("foo", 1, 1), 0, 0)
+                    "Regular item with quality 3, after sell-in, drops to 1",
+                    new TestCase(new Item("foo", 0, 3), -1, 1)
                 )
             ),
             Arguments.of(Named.of(
@@ -131,7 +131,7 @@ class GildedRoseTest {
         return Stream.of(
             Arguments.of(Named.of(
                 "Conjured regular items should devaluate by 2 before sell-in date.",
-                new TestCase(new Item("Conjured Mana cake", 1, 2), 0, 0)
+                new TestCase(new Item("Conjured Mana cake", 1, 3), 0, 1)
             )),
             Arguments.of(Named.of(
                 "Conjured regular item with odd quality, should not get negative quality.",
@@ -139,7 +139,7 @@ class GildedRoseTest {
             )),
             Arguments.of(Named.of(
                 "Conjured regular items should devaluate by 4 after sell-in date.",
-                new TestCase(new Item("Conjured Mana cake", -1, 4), -2, 0)
+                new TestCase(new Item("Conjured Mana cake", -1, 5), -2, 1)
             )),
             Arguments.of(Named.of(
                 "Conjured regular item with odd quality, should not get negative quality.",
