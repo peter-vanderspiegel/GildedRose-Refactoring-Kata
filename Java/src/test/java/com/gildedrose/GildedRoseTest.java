@@ -35,6 +35,12 @@ class GildedRoseTest {
         runTestCase(testCase);
     }
 
+    @ParameterizedTest
+    @MethodSource("provideCasesForConjuredItems")
+    void testConjuredItems(TestCase testCase) {
+        runTestCase(testCase);
+    }
+
     private static void runTestCase(TestCase testCase) {
         Item item = testCase.item();
         GildedRose app = new GildedRose(new Item[]{item});
@@ -120,6 +126,28 @@ class GildedRoseTest {
             ))
         );
     }
+
+    private static Stream<Arguments> provideCasesForConjuredItems() {
+        return Stream.of(
+            Arguments.of(Named.of(
+                "Conjured regular items should devaluate by 2 before sell-in date.",
+                new TestCase(new Item("Conjured Mana cake", 1, 2), 0, 0)
+            )),
+            Arguments.of(Named.of(
+                "Conjured regular item with odd quality, should not get negative quality.",
+                new TestCase(new Item("Conjured Mana cake", 1, 1), 0, 0)
+            )),
+            Arguments.of(Named.of(
+                "Conjured regular items should devaluate by 4 after sell-in date.",
+                new TestCase(new Item("Conjured Mana cake", -1, 4), -2, 0)
+            )),
+            Arguments.of(Named.of(
+                "Conjured regular item with odd quality, should not get negative quality.",
+                new TestCase(new Item("Conjured Mana cake", -1, 3), -2, 0)
+            ))
+        );
+    }
+
     private record TestCase(Item item, int expectedSellIn, int expectedQuality) {
 
     }
