@@ -2,19 +2,16 @@ package com.gildedrose.updaters;
 
 import com.gildedrose.Item;
 
-public class ItemValueUpdater {
+class ItemValueUpdater {
 
-    public static final int MAX_ITEM_QUALITY = 50;
+    public static final int MAXIMUM_ITEM_QUALITY = 50;
+    public static final int MINIMUM_ITEM_QUALITY = 0;
 
     public static void reduceItemValue(Item item) {
-        if (item.quality > 0) {
-            item.quality -= 1;
-        }
+        item.quality = Math.max(item.quality - 1, MINIMUM_ITEM_QUALITY);
     }
 
     public static void incrementItemValue(Item item) {
-        if (item.quality < MAX_ITEM_QUALITY) {
-            item.quality += 1;
-        }
+        item.quality = Math.min(item.quality + 1, MAXIMUM_ITEM_QUALITY);
     }
 }
